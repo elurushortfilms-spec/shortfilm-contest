@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Mail
+Flask-Login
+PyMySQL
+python-dotenv
+pandas
+openpyxl
+gunicorn
+email-validator
+Flask-Mail

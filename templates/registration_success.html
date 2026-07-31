@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Registration Successful</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            margin: 0;
+            padding: 20px;
+            background:
+                radial-gradient(
+                    circle,
+                    #3c2510,
+                    #050505 65%
+                );
+            color: white;
+            font-family: Arial, sans-serif;
+            place-items: center;
+        }
+
+        .success-card {
+            width: min(600px, 100%);
+            border: 1px solid #d99a31;
+            border-radius: 16px;
+            padding: 45px;
+            background: rgba(10, 9, 7, 0.96);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            display: grid;
+            margin: auto;
+            border: 2px solid #d99a31;
+            border-radius: 50%;
+            color: #e8b654;
+            font-size: 45px;
+            place-items: center;
+        }
+
+        h1 {
+            margin-top: 25px;
+            color: #e8b654;
+        }
+
+        p {
+            color: #d4cec3;
+            line-height: 1.7;
+        }
+
+        strong {
+            color: #f2cb7f;
+        }
+
+        .registration-id {
+            margin: 25px 0;
+            border: 1px dashed #d99a31;
+            padding: 18px;
+            background: rgba(217, 154, 49, 0.07);
+            color: #f2cb7f;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .email-success {
+            margin-top: 25px;
+            border: 1px solid #4caf50;
+            border-radius: 7px;
+            padding: 15px;
+            background: rgba(76, 175, 80, 0.1);
+            color: #a8e6aa;
+        }
+
+        .email-error {
+            margin-top: 25px;
+            border: 1px solid #ef8b3d;
+            border-radius: 7px;
+            padding: 15px;
+            background: rgba(239, 139, 61, 0.1);
+            color: #ffc18f;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 24px;
+            background: #d99a31;
+            color: #100a03;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="success-card">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h1>Registration Successful!</h1>
+
+    <p>
+        Thank you,
+        <strong>{{ director_name }}</strong>.
+        Your film registration has been received.
+    </p>
+
+    <div class="registration-id">
+        {{ registration_id }}
+    </div>
+
+    <p>
+        <strong>Film:</strong>
+        {{ film_title }}
+    </p>
+
+    {% if team_name %}
+        <p>
+            <strong>Team:</strong>
+            {{ team_name }}
+        </p>
+    {% endif %}
+
+    {% if email_sent %}
+
+        <div class="email-success">
+            A confirmation email has been sent to:
+            <br>
+            <strong>{{ email }}</strong>
+        </div>
+
+    {% else %}
+
+        <div class="email-error">
+            Your registration was saved successfully,
+            but the confirmation email could not be delivered.
+            Please save your registration ID.
+        </div>
+
+    {% endif %}
+
+    <a
+        href="{{ url_for('home') }}"
+        class="home-button"
+    >
+        Return Home
+    </a>
+
+</div>
+
+</body>
+</html>

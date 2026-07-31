@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>The Short Film Contest | Eluru 2026</title>
+
+    <meta
+        name="description"
+        content="Participate in The Short Film Contest Eluru 2026 and showcase your filmmaking talent."
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+
+            <a href="#home" class="logo">
+                <span class="logo-small">THE</span>
+                <span class="logo-main">SHORT FILM</span>
+                <span class="logo-script">Contest</span>
+                <span class="logo-place">ELURU 2026</span>
+            </a>
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                type="button"
+                aria-label="Open navigation menu"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-content" id="navContent">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#rules" class="nav-link">Rules</a></li>
+                    <li><a href="#prizes" class="nav-link">Prizes</a></li>
+                    <li><a href="#timeline" class="nav-link">Timeline</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <a href="/register" class="button button-outline">
+                    Register Now
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
+
+            <div class="container hero-layout">
+
+                <div class="hero-content reveal">
+
+                    <div class="hero-heading">
+                        <span class="hero-top-title">THE</span>
+
+                        <h1>
+                            SHORT FILM
+                            <span>CONTEST</span>
+                        </h1>
+
+                        <div class="hero-location">
+                            <span></span>
+                            ELURU 2026
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <p class="hero-script">
+                        Lights... Camera... Create...
+                    </p>
+
+                    <p class="hero-description">
+                        A platform for storytellers, dreamers and creators.
+                        Showcase your talent and compete for exciting cash prizes.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="/register" class="button button-gold">
+                            Register Now
+                            <i class="fa-solid fa-clapperboard"></i>
+                        </a>
+
+                        <a href="#rules" class="button button-outline">
+                            View Rules
+                            <i class="fa-regular fa-file-lines"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="hero-image-wrapper reveal">
+                    <img
+                        src="{{ url_for('static', filename='images/contest-poster.png') }}"
+                        alt="The Short Film Contest Eluru 2026"
+                        class="hero-image"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Countdown -->
+        <section class="countdown-section">
+            <div class="container">
+
+                <div class="countdown-card reveal">
+
+                    <h2>Registration closes in</h2>
+
+                    <div class="countdown" id="countdown">
+
+                        <div class="countdown-item">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            <div>
+                                <strong id="days">01    </strong>
+                                <span>Days</span>
+                            </div>
+                        </div>
+
+                        <div class="countdown-divider"></div>
+
+                        <div class="countdown-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <div>
+                                <strong id="hours">00</strong>
+                                <span>Hours</span>
+                            </div>
+                        </div>
+
+                        <div class="countdown-divider"></div>
+
+                        <div class="countdown-item">
+                            <i class="fa-solid fa-stopwatch"></i>
+                            <div>
+                                <strong id="minutes">00</strong>
+                                <span>Minutes</span>
+                            </div>
+                        </div>
+
+                        <div class="countdown-divider"></div>
+
+                        <div class="countdown-item">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                            <div>
+                                <strong id="seconds">00</strong>
+                                <span>Seconds</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- About -->
+        <section class="section about-section" id="about">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span>About the contest</span>
+                    <h2>Your talent deserves a stage</h2>
+                    <p>
+                        The Short Film Contest Eluru 2026 gives filmmakers an
+                        opportunity to showcase their creativity, storytelling
+                        and filmmaking skills before a wider audience.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+
+                    <article class="info-card reveal">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+
+                        <h3>Create</h3>
+
+                        <p>
+                            Turn your original story into a meaningful and
+                            memorable short film.
+                        </p>
+                    </article>
+
+                    <article class="info-card reveal">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+
+                        <h3>Showcase</h3>
+
+                        <p>
+                            Present your work and demonstrate the abilities of
+                            your complete filmmaking team.
+                        </p>
+                    </article>
+
+                    <article class="info-card reveal">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+
+                        <h3>Win</h3>
+
+                        <p>
+                            Compete fairly for recognition, trophies and
+                            exciting cash prizes.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Prizes -->
+        <section class="section prize-section" id="prizes">
+            <div class="container">
+
+                <div class="section-title reveal">
+                    <span></span>
+                    <h2>Prizes</h2>
+                    <span></span>
+                </div>
+
+                <div class="prize-grid">
+
+                    <article class="prize-card first-prize reveal">
+                        <div class="trophy trophy-gold">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+
+                        <span class="prize-position">1st Prize</span>
+                        <h3>₹50,000</h3>
+                        <div class="small-line"></div>
+                    </article>
+
+                    <article class="prize-card second-prize reveal">
+                        <div class="trophy trophy-silver">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+
+                        <span class="prize-position">2nd Prize</span>
+                        <h3>₹25,000</h3>
+                        <div class="small-line"></div>
+                    </article>
+
+                    <article class="prize-card third-prize reveal">
+                        <div class="trophy trophy-bronze">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+
+                        <span class="prize-position">3rd Prize</span>
+                        <h3>₹10,000</h3>
+                        <div class="small-line"></div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Timeline -->
+        <section class="section timeline-section" id="timeline">
+            <div class="container">
+
+                <div class="section-title reveal">
+                    <span></span>
+                    <h2>Contest Timeline</h2>
+                    <span></span>
+                </div>
+
+                <div class="timeline">
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-icon">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </div>
+
+                        <h3>Registration Opens</h3>
+                        <p>1 May 2026</p>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </div>
+
+                        <h3>Registration Closes</h3>
+                        <p>30 June 2026</p>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-upload"></i>
+                        </div>
+
+                        <h3>Film Submission</h3>
+                        <p>5 July 2026</p>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <h3>Judging Phase</h3>
+                        <p>6–20 July 2026</p>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <h3>Final Event</h3>
+                        <p>30 July 2026</p>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+
+                        <h3>Winners</h3>
+                        <p>30 July 2026</p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Rules -->
+        <section class="section rules-section" id="rules">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span>Contest guidelines</span>
+                    <h2>Basic participation rules</h2>
+                </div>
+
+                <div class="rules-grid">
+
+                    <article class="rule-card reveal">
+                        <span>01</span>
+                        <div>
+                            <h3>Original Film</h3>
+                            <p>
+                                The submitted film must be original and must not
+                                violate third-party copyright.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card reveal">
+                        <span>02</span>
+                        <div>
+                            <h3>Film Duration</h3>
+                            <p>
+                                The short film must follow the duration limit
+                                announced by the contest organizers.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card reveal">
+                        <span>03</span>
+                        <div>
+                            <h3>One Registration</h3>
+                            <p>
+                                Every participating team must complete the
+                                official online registration.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card reveal">
+                        <span>04</span>
+                        <div>
+                            <h3>Submission Deadline</h3>
+                            <p>
+                                All required details and film links must be
+                                submitted before the deadline.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="center-button reveal">
+                    <a href="/rules" class="button button-outline">
+                        Read Complete Rules
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Why Participate -->
+        <section class="section benefits-section">
+            <div class="container">
+
+                <div class="section-title reveal">
+                    <span></span>
+                    <h2>Why Participate?</h2>
+                    <span></span>
+                </div>
+
+                <div class="benefits-grid">
+
+                    <article class="benefit-item reveal">
+                        <i class="fa-regular fa-star"></i>
+                        <div>
+                            <h3>Showcase Your Talent</h3>
+                            <p>Present your film before a wide audience.</p>
+                        </div>
+                    </article>
+
+                    <article class="benefit-item reveal">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <div>
+                            <h3>Expert Judges</h3>
+                            <p>Your film will be reviewed professionally.</p>
+                        </div>
+                    </article>
+
+                    <article class="benefit-item reveal">
+                        <i class="fa-solid fa-coins"></i>
+                        <div>
+                            <h3>Cash Prizes</h3>
+                            <p>Win exciting cash prizes and trophies.</p>
+                        </div>
+                    </article>
+
+                    <article class="benefit-item reveal">
+                        <i class="fa-solid fa-medal"></i>
+                        <div>
+                            <h3>Recognition</h3>
+                            <p>Receive recognition for your filmmaking work.</p>
+                        </div>
+                    </article>
+
+                    <article class="benefit-item reveal">
+                        <i class="fa-solid fa-handshake"></i>
+                        <div>
+                            <h3>Connections</h3>
+                            <p>Meet other filmmakers and creative people.</p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FAQ -->
+        <section class="section faq-section" id="faq">
+            <div class="container small-container">
+
+                <div class="section-heading reveal">
+                    <span>Questions and answers</span>
+                    <h2>Frequently asked questions</h2>
+                </div>
+
+                <div class="faq-list">
+
+                    <article class="faq-item reveal">
+                        <button class="faq-question" type="button">
+                            Who can participate?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                Students, independent filmmakers, content
+                                creators and filmmaking teams can participate.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item reveal">
+                        <button class="faq-question" type="button">
+                            How will I receive confirmation?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                After successful registration, you will receive
+                                an email containing your unique registration ID.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item reveal">
+                        <button class="faq-question" type="button">
+                            How are winners selected?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                Judges will evaluate storytelling, direction,
+                                acting, cinematography, editing and originality.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Final CTA -->
+        <section class="final-cta">
+            <div class="container final-cta-layout reveal">
+
+                <div>
+                    <h2>Ready to tell your story?</h2>
+                    <p>Lights... Camera... Create...</p>
+                </div>
+
+                <a href="/register" class="button button-gold">
+                    Register Now
+                    <i class="fa-solid fa-clapperboard"></i>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-small">THE</span>
+                    <span class="logo-main">SHORT FILM</span>
+                    <span class="logo-script">Contest</span>
+                    <span class="logo-place">ELURU 2026</span>
+                </a>
+
+                <p>
+                    A platform for creativity, storytelling and filmmaking
+                    talent.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#rules">Rules</a>
+                <a href="#prizes">Prizes</a>
+                <a href="#timeline">Timeline</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +91 98765 43210
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    info@shortfilmcontest.com
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Eluru, Andhra Pradesh
+                </p>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Stay Updated</h3>
+
+                <p>
+                    Follow the latest contest updates and announcements.
+                </p>
+
+                <form class="subscribe-form">
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        aria-label="Email address"
+                    >
+
+                    <button type="submit">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 The Short Film Contest Eluru. All rights reserved.
+        </div>
+    </footer>
+
+
+    <script
+        src="{{ url_for('static', filename='js/main.js') }}"
+    ></script>
+
+</body>
+</html>

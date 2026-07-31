@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f5f2ec;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        .email-container {
+            max-width: 650px;
+            margin: auto;
+            border: 1px solid #d99a31;
+            background: #ffffff;
+        }
+
+        .email-header {
+            padding: 35px 25px;
+            background: #080808;
+            color: #f1be62;
+            text-align: center;
+        }
+
+        .email-header h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .email-header p {
+            margin: 8px 0 0;
+            color: #e2d7c5;
+        }
+
+        .email-content {
+            padding: 35px;
+            line-height: 1.7;
+        }
+
+        .registration-box {
+            margin: 25px 0;
+            border: 1px dashed #d99a31;
+            padding: 20px;
+            background: #fff8eb;
+            color: #9a5c13;
+            font-size: 23px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .details-table td {
+            border-bottom: 1px solid #eeeeee;
+            padding: 12px 5px;
+        }
+
+        .details-table td:first-child {
+            width: 40%;
+            font-weight: bold;
+        }
+
+        .status {
+            color: #b36b14;
+            font-weight: bold;
+        }
+
+        .email-footer {
+            padding: 22px;
+            background: #111111;
+            color: #bbb5ab;
+            font-size: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="email-container">
+
+    <div class="email-header">
+        <h1>The Short Film Contest</h1>
+        <p>Eluru 2026</p>
+    </div>
+
+    <div class="email-content">
+
+        <h2>Registration received!</h2>
+
+        <p>
+            Hello {{ registration.director_name }},
+        </p>
+
+        <p>
+            Thank you for registering your short film for
+            The Short Film Contest Eluru 2026.
+        </p>
+
+        <p>
+            Your registration ID is:
+        </p>
+
+        <div class="registration-box">
+            {{ registration.registration_id }}
+        </div>
+
+        <table class="details-table">
+            <tr>
+                <td>Film title</td>
+                <td>{{ registration.film_title }}</td>
+            </tr>
+
+            <tr>
+                <td>Director</td>
+                <td>{{ registration.director_name }}</td>
+            </tr>
+
+            <tr>
+                <td>Team</td>
+                <td>
+                    {{ registration.team_name or "Not provided" }}
+                </td>
+            </tr>
+
+            <tr>
+                <td>Genre</td>
+                <td>{{ registration.genre }}</td>
+            </tr>
+
+            <tr>
+                <td>Language</td>
+                <td>{{ registration.language }}</td>
+            </tr>
+
+            <tr>
+                <td>Payment status</td>
+                <td class="status">
+                    {{ registration.payment_status }}
+                </td>
+            </tr>
+
+            <tr>
+                <td>Submission status</td>
+                <td>{{ registration.submission_status }}</td>
+            </tr>
+        </table>
+
+        <p>
+            Please keep your registration ID safe. You may need it
+            for future communication and submission verification.
+        </p>
+
+        <p>
+            Your registration is currently under review. We will
+            contact you when the payment and submission details are
+            verified.
+        </p>
+
+        <p>
+            Regards,<br>
+            <strong>The Short Film Contest Team</strong>
+        </p>
+
+    </div>
+
+    <div class="email-footer">
+        This is an automatic confirmation email. Please do not share
+        your registration ID publicly.
+    </div>
+
+</div>
+
+</body>
+</html>
