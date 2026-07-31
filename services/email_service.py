@@ -6,36 +6,52 @@ from extensions import mail
 
 def send_registration_confirmation(registration):
     """
-    Send registration confirmation email.
+    Send a confirmation email after successful registration.
+
+    Args:
+        registration: MongoDB registration dictionary.
 
     Returns:
-        True when email is sent successfully.
-        False when sending fails.
+        bool: True when sent successfully, otherwise False.
     """
+
+    registration_id = registration.get(
+        "registration_id",
+        ""
+    )
+
+    director_name = registration.get(
+        "director_name",
+        "Participant"
+    )
+
+    film_title = registration.get(
+        "film_title",
+        ""
+    )
+
+    recipient_email = registration.get(
+        "email",
+        ""
+    )
 
     subject = (
         "Registration Confirmed - "
-        f"{registration.registration_id}"
-    )
-
-    html_content = render_template(
-        "emails/registration_confirmation.html",
-        registration=registration
+        f"{registration_id}"
     )
 
     text_content = f"""
-Hello {registration.director_name},
+Hello {director_name},
 
 Your registration for The Short Film Contest Eluru 2026
 has been received successfully.
 
-Registration ID: {registration.registration_id}
-Film Title: {registration.film_title}
-Director: {registration.director_name}
-Genre: {registration.genre}
-Language: {registration.language}
-Payment Status: {registration.payment_status}
-Submission Status: {registration.submission_status}
+Registration ID: {registration_id}
+Film Title: {film_title}
+Genre: {registration.get("genre", "")}
+Language: {registration.get("language", "")}
+Payment Status: {registration.get("payment_status", "Pending")}
+Submission Status: {registration.get("submission_status", "Submitted")}
 
 Please keep your registration ID safe.
 
@@ -43,9 +59,14 @@ Regards,
 The Short Film Contest Team
 """.strip()
 
+    html_content = render_template(
+        "emails/registration_confirmation.html",
+        registration=registration
+    )
+
     message = Message(
         subject=subject,
-        recipients=[registration.email],
+        recipients=[recipient_email],
         body=text_content,
         html=html_content
     )
@@ -55,7 +76,7 @@ The Short Film Contest Team
 
         current_app.logger.info(
             "Confirmation email sent for %s",
-            registration.registration_id
+            registration_id
         )
 
         return True
@@ -63,7 +84,7 @@ The Short Film Contest Team
     except Exception as error:
         current_app.logger.exception(
             "Confirmation email failed for %s: %s",
-            registration.registration_id,
+            registration_id,
             error
         )
 
