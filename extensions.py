@@ -1,3 +1,5 @@
+import certifi
+
 from flask_mail import Mail
 from pymongo import MongoClient
 
@@ -26,7 +28,10 @@ def init_mongodb(app):
 
     mongo_client = MongoClient(
         mongo_uri,
-        serverSelectionTimeoutMS=15000
+        tls=True,
+        tlsCAFile=certifi.where(),
+        serverSelectionTimeoutMS=20000,
+        connectTimeoutMS=20000
     )
 
     mongo_client.admin.command("ping")
